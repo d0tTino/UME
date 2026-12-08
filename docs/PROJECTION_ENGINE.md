@@ -115,3 +115,7 @@ Replay policy side effects are configurable through replay mode selection:
 - `strict_historical`: trusts persisted `policy_result` values in each ledger record and skips historical policy re-evaluation. This is useful for exact historical reconstruction and incident forensics.
 
 When `strict_historical` is selected, deny/reject/quarantine outcomes in ledger metadata are treated as terminal and are not re-evaluated against the current policy stack.
+
+### Offline reconciliation
+
+Use [Offline graph reconciliation](SNAPSHOT_RECONCILIATION.md) to compare two exported graph snapshots for state drift, including attribute changes, without connecting to or modifying the live graph. It provides a machine-readable report and an optional nonzero exit code for regression gates.
